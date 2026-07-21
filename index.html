@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunil H. Chikane | Graphic Designer & Freelance Photographer</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #151c2c;
+            --bg-card-hover: #1e293b;
+            --accent: #eab308; /* Premium Gold Accent */
+            --accent-hover: #ca8a04;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --glass-bg: rgba(21, 28, 44, 0.85);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-brand span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 9rem 8% 5rem 8%;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 4rem;
+            min-height: 85vh;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 span {
+            color: var(--accent);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-description {
+            color: #cbd5e1;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.85rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-card-hover);
+            border-color: var(--text-muted);
+        }
+
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        .profile-img-wrapper {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 1.5rem auto;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            overflow: hidden;
+        }
+
+        .profile-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-icons a {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            transition: 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Section Layout */
+        section {
+            padding: 5rem 8%;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* Portfolio Gallery */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.6rem 1.4rem;
+            border-radius: 30px;
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Indicates the image is clickable */
+        .portfolio-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer; 
+            transition: opacity 0.3s ease;
+        }
+
+        .portfolio-item img:hover {
+            opacity: 0.8;
+        }
+
+        .portfolio-info {
+            padding: 1.2rem;
+        }
+
+        .portfolio-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent);
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        /* Work Experience Timeline */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            border-left: 2px solid var(--border-color);
+            padding-left: 2rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-2rem - 6px);
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .timeline-role {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .timeline-company {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .timeline-desc {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        /* Skills & Education */
+        .grid-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .card-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .card-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .skill-chip {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .edu-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-title {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .edu-sub {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* Contact Section */
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-info-item i {
+            width: 45px;
+            height: 45px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .contact-info-item div p:first-child {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .contact-info-item div p:last-child {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* LIGHTBOX MODAL STYLES */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0, 0, 0, 0.92); 
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {transform: scale(0.95); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            color: #f1f1f1;
+            font-size: 45px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            z-index: 2001;
+        }
+
+        .close-modal:hover,
+        .close-modal:focus {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #modalCaption {
+            margin: 15px auto 0 auto;
+            width: 80%;
+            max-width: 700px;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 8%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .hero, .grid-two-col, .contact-card {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .close-modal {
+                top: 15px;
+                right: 25px;
+                font-size: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="#" class="nav-brand">Sunil<span>.Design</span></a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="hero-text">
+            <div class="hero-subtitle">Hello, I'm</div>
+            <h1>Sunil H. Chikane</h1>
+            <div class="hero-subtitle">Graphic Designer & Freelance Photographer</div>
+            <p class="hero-description">
+                Over 10 years of professional experience specializing in OTT key art adaptations, entertainment poster design, logo design, image retouching, and commercial photography. Proven track record working with brands like Nielsen, Hotstar, and ZEE5.
+            </p>
+            <div class="cta-group">
+                <a href="#portfolio" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> View Portfolio</a>
+                <a href="#contact" class="btn btn-secondary"><i class="fa-solid fa-envelope"></i> Get In Touch</a>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-img-wrapper">
+                <img src="images/profile.jpg" alt="Sunil H. Chikane Profile Picture">
+            </div>
+            <h3>Sunil H. Chikane</h3>
+            <p>Based in Mumbai, Maharashtra</p>
+            <div class="social-icons">
+                <a href="https://linkedin.com/in/sunil-chikane-12D02M93Y" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="mailto:sunilchikane45@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                <a href="tel:+919867537748" title="Call"><i class="fa-solid fa-phone"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Experience Section -->
+    <section id="experience" style="background: var(--bg-card);">
+        <div class="section-header">
+            <h2>Work Experience</h2>
+            <p>A decade of digital marketing & key art design expertise</p>
+        </div>
+
+        <div class="timeline">
+            <!-- Nielsen -->
+            <div class="timeline-item">
+                <div class="timeline-role">Content Operation Editor</div>
+                <div class="timeline-company">Nielsen</div>
+                <div class="timeline-date">May 2024 — Present</div>
+                <div class="timeline-desc">
+                    Adapting movie and show posters into multi-dimensional formats. Extending image backgrounds and adapting artwork for digital marketing campaigns across global platforms. Title extraction per streaming platform standards.
+                </div>
+            </div>
+
+            <!-- Silver Creation -->
+            <div class="timeline-item">
+                <div class="timeline-role">Sr. Graphics Designer</div>
+                <div class="timeline-company">Silver Creation — Mumbai, HR</div>
+                <div class="timeline-date">May 2021 — Jan 2024</div>
+                <div class="timeline-desc">
+                    Retouched key visual images following strict brand guidelines for OTT platform <strong>ZEE5</strong>. Extended image backgrounds, adapted show posters for digital marketing, and produced promotional mailers for global outreach.
+                </div>
+            </div>
+
+            <!-- Better Communications -->
+            <div class="timeline-item">
+                <div class="timeline-role">Graphics Designer</div>
+                <div class="timeline-company">Better Communications — Mumbai, MH</div>
+                <div class="timeline-date">July 2017 — Apr 2021</div>
+                <div class="timeline-desc">
+                    Retouched high-volume images following OTT guidelines for <strong>Hotstar</strong>. Designed and extended backgrounds for Hotstar mastheads, adapted show posters across varying aspect ratios, and executed Quality Checks (QC) for billboards and online ads.
+                </div>
+            </div>
+
+            <!-- Silkon Syn & Cot -->
+            <div class="timeline-item">
+                <div class="timeline-role">Senior Image Editor & Client Service</div>
+                <div class="timeline-company">Silkon Syn & Cot Dy Pl</div>
+                <div class="timeline-date">Aug 2016 — Apr 2017</div>
+                <div class="timeline-desc">
+                    Edited raw image assets for e-commerce website deployment. Maintained client data in Excel and designed corporate branding assets including logos.
+                </div>
+            </div>
+
+            <!-- Webzone & Iksula -->
+            <div class="timeline-item">
+                <div class="timeline-role">Senior Image Editor</div>
+                <div class="timeline-company">Webzone Digital Solution & Iksula</div>
+                <div class="timeline-date">Nov 2012 — July 2016</div>
+                <div class="timeline-desc">
+                    Processed raw photos according to guidelines for major e-commerce platforms including Flipkart, Jabong, Myntra, and Snapdeal. Handled QC image processing for retail brands such as Being Human.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <div class="section-header">
+            <h2>Creative Portfolio</h2>
+            <p>Select work spanning key art, logos, campaigns, and digital illustration</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="filterPortfolio('all')">All Works</button>
+            <button class="tab-btn" onclick="filterPortfolio('poster')">Posters</button>
+            <button class="tab-btn" onclick="filterPortfolio('logo')">Logos</button>
+            <button class="tab-btn" onclick="filterPortfolio('social')">Social Ads</button>
+            <button class="tab-btn" onclick="filterPortfolio('creative')">Caricatures & Invites</button>
+        </div>
+
+        <div class="portfolio-grid">
+            <!-- Item 1: Poster -->
+            <div class="portfolio-item" data-category="poster">
+                <img src="images/poster1.jpg" alt="Gadar 2 Key Art Poster">
+                <div class="portfolio-info">
+                    <div class="portfolio-tag">Poster Design</div>
+                    <h3>Gadar 2 Character Collage Key Art</h3>
+                </div>
+            </div>
+
+            <!-- Item 2: Poster -->
+            <div class="portfolio-item" data-category="poster">
+                <img src="images/poster2.jpg" alt="Ban Prve Guzar Poster">
+                <div class="portfolio-info">
+                    <div class="portfolio-tag">Poster Design</div>
+                    <h3>Independance Day Special Art</h3>
+                </div>
+            </div>
+
+            <!-- Item 3: Poster -->
+            <div class="portfolio-item" data-category="poster">
+                <img src="images/poster3.jpg" alt="Aviation Tejas Jet Concept Poster">
+                <div class="portfolio-info">
+                    <div class="portfolio-tag">Poster Design</div>
+                    <h3>Cinematic Fighter Jet Key Art</h3>
+                </div>
+            </div>
+
+            <!-- Item 4: Logo -->
+            <div class="portfolio-item" data-category="logo">
+                <img src="images/logo1.jpg" alt="Dharavicha Shree / Matarani Logo">
+                <div class="portfolio-info">
+                    <div class="portfolio-tag">Logo Design</div>
+                    <h3>Dharavicha Shree & Matarani Branding</h3>
+                </div>
+            </div>
+
+            <!-- Item 5: Logo -->
+            <div class="portfolio-item" data-category="logo">
+                <img src="images/logo2.jpg" alt="e-CROP Smart Farming Logo">
+                <div class="portfolio-info">
+                    <div class="portfolio-tag">Logo Design</div>
+                    <h3>e-CROP Smart Farming Identity</h3>
+                </div>
+            </div>
+
+            <!-- Item 6: Logo -->
+            <div class="portfolio-item" data-category="logo">
+                <img src="images/logo3.jpg" alt="Drone Didi Brand Logo">
+                <div class="portfolio-info">
+                    <div class="portfolio-tag">Logo Design</div>
+                    <h3>Drone Didi Branding Concept</h3>
+                </div>
+            </div>
+
+            <!-- Item 7: Social -->
+            <div class="portfolio-item" data-category="social">
+                <img src="images/social1.jpg" alt="ZEE5 OTT Offer Graphic">
+                <div class="portfolio-info">
+                    <div class="portfolio-tag">Social Media Adv</div>
+                    <h3>ZEE5 Global Subscription Campaign</h3>
+                </div>
+            </div>
+
+            <!-- Item 8: Social -->
+            <div class="portfolio-item" data-category="social">
+                <img src="images/social2.jpg" alt="Precision Grow Promotional Banner">
+                <div class="portfolio-info">
+                    <div class="portfolio-tag">Social Media Adv</div>
+                    <h3>Precision Grow Branding Banner</h3>
+                </div>
+            </div>
+
+            <!-- Item 9: Social -->
+            <div class="portfolio-item" data-category="social">
+                <img src="images/social3.jpg" alt="Utkal Divas Creative Banner">
+                <div class="portfolio-info">
+                    <div class="portfolio-tag">Social Media Adv</div>
+                    <h3>Odisha Utkal Divas Commemorative Design</h3>
+                </div>
+            </div>
+
+            <!-- Item 10: Creative -->
+            <div class="portfolio-item" data-category="creative">
+                <img src="images/caricature1.jpg" alt="Digital Caricature Art">
+                <div class="portfolio-info">
+                    <div class="portfolio-tag">Caricature Design</div>
+                    <h3>Custom Digital Caricature Portrait</h3>
+                </div>
+            </div>
+
+            <!-- Item 11: Creative -->
+            <div class="portfolio-item" data-category="creative">
+                <img src="images/invite1.jpg" alt="Engagement Invitation Card">
+                <div class="portfolio-info">
+                    <div class="portfolio-tag">Invitation Design</div>
+                    <h3>Sagar & Ankita Engagement Invitation</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Certifications Section -->
+    <section id="skills" style="background: var(--bg-card);">
+        <div class="section-header">
+            <h2>Skills & Certifications</h2>
+            <p>Technical toolkit, educational background, and certifications</p>
+        </div>
+
+        <div class="grid-two-col">
+            <!-- Technical Skills Card -->
+            <div class="card-box">
+                <h3><i class="fa-solid fa-palette"></i> Skills & Software</h3>
+                <div class="skill-tags">
+                    <span class="skill-chip">Adobe Photoshop</span>
+                    <span class="skill-chip">Adobe Illustrator</span>
+                    <span class="skill-chip">CorelDRAW</span>
+                    <span class="skill-chip">Adobe InDesign</span>
+                    <span class="skill-chip">Poster Adaptations</span>
+                    <span class="skill-chip">Key Art Background Extension</span>
+                    <span class="skill-chip">Digital Photography</span>
+                    <span class="skill-chip">Product & Night Photography</span>
+                    <span class="skill-chip">Microsoft Excel</span>
+                    <span class="skill-chip">Basic Hardware & Networking</span>
+                </div>
+            </div>
+
+            <!-- Certifications & Education Card -->
+            <div class="card-box">
+                <h3><i class="fa-solid fa-graduation-cap"></i> Education & Certification</h3>
+                
+                <div class="edu-item">
+                    <div class="edu-title">Master's Digital Photography School (MDPS)</div>
+                    <div class="edu-sub">Advanced Photography (Product, Night, Portrait) | 2018 — 2019</div>
+                </div>
+
+                <hr style="border-color: var(--border-color); margin: 1rem 0;">
+
+                <div class="edu-item">
+                    <div class="edu-title">Arena Animation</div>
+                    <div class="edu-sub">Graphics Designing Certification | 2012 — 2013</div>
+                </div>
+
+                <hr style="border-color: var(--border-color); margin: 1rem 0;">
+
+                <div class="edu-item">
+                    <div class="edu-title">Nirmala College</div>
+                    <div class="edu-sub">HSC (Commerce) | 2011 — 2012</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p>Available for full-time roles and freelance photography or design projects</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-info-list">
+                <div class="contact-info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <p>Phone</p>
+                        <p>+91-9867537748</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <p>Email</p>
+                        <p>sunilchikane45@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                    <div>
+                        <p>LinkedIn</p>
+                        <p>linkedin.com/in/sunil-chikane-12D02M93Y</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <p>Location</p>
+                        <p>724, Saidham CHS, Indira Nagar, Jogeshwari (E), Mumbai 60</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1rem;">
+                <h3 style="font-size: 1.3rem;">Let's work together!</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    Looking for a senior graphic designer experienced in poster scaling, digital ad graphics, branding, or product photography? Reach out today.
+                </p>
+                <a href="mailto:sunilchikane45@gmail.com" class="btn btn-primary" style="margin-top: 0.5rem;"><i class="fa-solid fa-paper-plane"></i> Send an Email</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Lightbox Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content-wrapper">
+            <img class="modal-content" id="expandedImg" src="" alt="Expanded Portfolio Image">
+            <div id="modalCaption"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Sunil H. Chikane. All rights reserved.</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // --- 1. Portfolio Category Filtering Logic ---
+        function filterPortfolio(category) {
+            // Update button active states
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter portfolio items
+            const items = document.querySelectorAll('.portfolio-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // --- 2. Lightbox Modal Logic ---
+        const modal = document.getElementById("imageModal");
+        const expandedImg = document.getElementById("expandedImg");
+        const captionText = document.getElementById("modalCaption");
+        const closeModalBtn = document.getElementsByClassName("close-modal")[0];
+
+        // Attach click event to all portfolio images
+        const portfolioImages = document.querySelectorAll('.portfolio-item img');
+        
+        portfolioImages.forEach(img => {
+            img.addEventListener('click', function() {
+                modal.style.display = "block";
+                expandedImg.src = this.src;
+                
+                // Get the title from the h3 tag inside the same portfolio item
+                const title = this.nextElementSibling.querySelector('h3').innerText;
+                captionText.innerHTML = title;
+            });
+        });
+
+        // Close the modal when the "X" button is clicked
+        closeModalBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Close the modal when clicking anywhere outside the expanded image
+        modal.onclick = function(event) {
+            if (event.target !== expandedImg) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
